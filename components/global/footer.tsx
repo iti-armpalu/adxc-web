@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { LineChart, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
 import { trackFooterInvestorClicked, trackFooterLinkClicked } from "@/lib/analytics/events"
@@ -108,10 +107,8 @@ export function Footer({ description }: FooterProps) {
                         {/* Contact + Investor buttons */}
                         <div className="flex items-center gap-3">
                             <Button variant="outline-reversed" size="sm" asChild onClick={trackFooterInvestorClicked}>
-                                <Link href={siteConfig.investorUrl} target="_blank" rel="noopener noreferrer">
-                                    <LineChart />
-                                    Investors
-                                    <ArrowRight />
+                                <Link href={siteConfig.secondaryCta.href} target="_blank" rel="noopener noreferrer">
+                                    {siteConfig.secondaryCta.label}
                                 </Link>
                             </Button>
                         </div>
