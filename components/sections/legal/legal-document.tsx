@@ -16,6 +16,8 @@ export type LegalSection = {
     title: string
     blocks?: LegalBlock[]
     clauses?: LegalClause[]
+    /** Free-form JSX body, for pages not written as numbered clauses */
+    content?: ReactNode
 }
 
 type Props = {
@@ -155,7 +157,7 @@ export function LegalDocument({
                         <section
                             key={section.number}
                             id={sectionId(section.number)}
-                            className="scroll-mt-32 mt-12 border-t border-border pt-10"
+                            className="scroll-mt-32 mt-12 border-t border-border pt-10 first:mt-0 first:border-t-0 first:pt-0"
                         >
                             <h2 className="flex items-center gap-4 text-foreground">
                                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-base tabular-nums text-brand-600">
@@ -164,7 +166,8 @@ export function LegalDocument({
                                 {section.title}
                             </h2>
 
-                            <div className="mt-6 space-y-5 text-sm leading-relaxed">
+                            <div className="mt-6 space-y-5 text-sm leading-relaxed marker:text-brand-600">
+                                {section.content}
                                 {section.blocks?.map((block, i) =>
                                     block.type === "paragraph" ? (
                                         <p key={i}>{renderInline(block.text, targets)}</p>
