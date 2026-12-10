@@ -73,11 +73,11 @@ export function EarlyAccessForm({ prefillEmail }: Props) {
         return (
             <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
                 <CheckCircle className="w-10 h-10 text-success" />
-                <h3 >You're on the list!</h3>
+                <h3 >You&apos;re on the list!</h3>
                 <div className="text-muted-foreground max-w-sm space-y-2 text-sm leading-relaxed">
-                    <p>Thanks for registering your interest. If selected, you'll get free ADXC research tokens.</p>
+                    <p>Thanks for registering your interest. If selected, you&apos;ll get free ADXC research tokens.</p>
                     <p>We ask one thing in return: a 20-minute feedback call.</p>
-                    <p>We'll email you more details once Beta opens.</p>
+                    <p>We&apos;ll email you more details once Beta opens.</p>
                 </div>
             </div>
         )
@@ -224,7 +224,7 @@ export function EarlyAccessForm({ prefillEmail }: Props) {
             </Button>
 
             <p className="text-xs text-muted-foreground text-center">
-                We'll review your application and be in touch within 2 business days.
+                We&apos;ll review your application and be in touch within 2 business days.
             </p>
         </form>
     )

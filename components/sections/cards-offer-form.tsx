@@ -77,9 +77,9 @@ export function CardsOfferForm({ ctaLabel = "Get free Beta tokens", microcopy }:
             <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
                 <CheckCircle className="w-10 h-10 text-success" />
                 {/* TODO: confirm success copy with the team */}
-                <h3>Thanks, you're in!</h3>
+                <h3>Thanks, you&apos;re in!</h3>
                 <p className="text-muted-foreground max-w-sm text-sm leading-relaxed">
-                    We'll email you more details soon.
+                    We&apos;ll email you more details soon.
                 </p>
             </div>
         )

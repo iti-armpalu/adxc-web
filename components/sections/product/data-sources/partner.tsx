@@ -96,7 +96,7 @@ export function DataProvidersPartner({ label, headline, subtext, buttonLabel }: 
                                     <CheckCircle className="w-10 h-10 text-success" />
                                     <h3 className="text-xl font-semibold text-foreground">Enquiry received</h3>
                                     <p className="text-muted-foreground max-w-sm text-sm leading-relaxed">
-                                        Thanks for reaching out. We'll be in touch within 2 business days.
+                                        Thanks for reaching out. We&apos;ll be in touch within 2 business days.
                                     </p>
                                 </div>
                             ) : (
