@@ -70,7 +70,7 @@ export function ContactForm() {
                 <CheckCircle className="w-10 h-10 text-success" />
                 <h3 >Message sent</h3>
                 <p className="text-muted-foreground max-w-sm">
-                    Thanks for reaching out. We'll get back to you shortly.
+                    Thanks for reaching out. We&apos;ll get back to you shortly.
                 </p>
                 <Button
                     variant="ghost"

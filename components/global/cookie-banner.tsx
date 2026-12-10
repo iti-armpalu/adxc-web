@@ -93,7 +93,7 @@ export function CookieBanner() {
             <p className="text-sm font-medium text-foreground">We use cookies</p>
             <p className="text-xs text-muted-foreground leading-relaxed">
               We use essential cookies to run the site, and optional analytics
-              cookies to understand how it's used. See our{" "}
+              cookies to understand how it&apos;s used. See our{" "}
               <Link
                 href="/legal/cookies"
                 className="underline underline-offset-2 hover:text-foreground transition-colors"
