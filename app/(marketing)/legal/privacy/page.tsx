@@ -21,7 +21,7 @@ export default function PrivacyPage() {
                             {siteConfig.name} operates at{" "}
                             <a
                                 href={siteConfig.url}
-                                className="text-foreground underline underline-offset-4 hover:opacity-80 transition-opacity"
+                                className="text-foreground underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600 transition-colors"
                             >
                                 {siteConfig.url}
                             </a>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
                             data, contact us at{" "}
                             <a
                                 href={`mailto:${siteConfig.contactEmail}`}
-                                className="text-foreground underline underline-offset-4 hover:opacity-80 transition-opacity"
+                                className="text-foreground underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600 transition-colors"
                             >
                                 {siteConfig.contactEmail}
                             </a>
@@ -116,7 +116,7 @@ export default function PrivacyPage() {
                                 <li>
                                     <strong className="text-foreground font-medium">Resend</strong> — email
                                     delivery for contact form submissions. Data is processed in accordance
-                                    with Resend's privacy policy.
+                                    with Resend&apos;s privacy policy.
                                 </li>
                                 <li>
                                     <strong className="text-foreground font-medium">Cloudflare Turnstile</strong> —
@@ -148,7 +148,7 @@ export default function PrivacyPage() {
                                 To exercise any of these rights, contact us at{" "}
                                 <a
                                     href={`mailto:${siteConfig.contactEmail}`}
-                                    className="text-foreground underline underline-offset-4 hover:opacity-80 transition-opacity"
+                                    className="text-foreground underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600 transition-colors"
                                 >
                                     {siteConfig.contactEmail}
                                 </a>
@@ -162,7 +162,7 @@ export default function PrivacyPage() {
                     content: (
                         <p>
                             We may update this notice from time to time. Material changes will
-                            be reflected in the "last updated" date above. Continued use of the
+                            be reflected in the &quot;last updated&quot; date above. Continued use of the
                             site after changes constitutes acceptance of the updated notice.
                         </p>
                     ),
