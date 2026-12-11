@@ -5,10 +5,24 @@ export type LegalBlock =
     | { type: "paragraph"; text: string }
     | { type: "list"; items: string[] }
 
+export type LegalSubsection = {
+    /** e.g. "(a)" */
+    label: string
+    title: string
+    text?: string
+    list?: string[]
+}
+
 export type LegalClause = {
     number: string
     heading?: string
     text: string
+    /** Lettered sub-items, e.g. 3.1 (a)–(f) */
+    subsections?: LegalSubsection[]
+    /** Bulleted items that follow the clause text */
+    list?: string[]
+    /** Plain lines with no bullets, e.g. a postal address */
+    lines?: string[]
 }
 
 export type LegalSection = {
@@ -29,6 +43,8 @@ type Props = {
     preamble?: string[]
     sections: LegalSection[]
     closing?: string
+    /** Small print at the very end, e.g. version and effective date */
+    footnote?: string
 }
 
 const linkClass =
@@ -38,16 +54,17 @@ const sectionId = (n: string) => `section-${n}`
 const clauseId = (n: string) => `clause-${n.replace(".", "-")}`
 const anchorFor = (ref: string) => (ref.includes(".") ? clauseId(ref) : sectionId(ref))
 
-// Defined terms (**Term**), email addresses, and clause references ("clause 3.6", "s13.4")
+// Defined terms (**Term**), URLs, email addresses, and references
+// ("clause 3.6", "section 14", "s13.4")
 const INLINE =
-    /(\*\*[^*]+\*\*)|([\w.+-]+@[\w-]+\.[a-z]{2,})|\b(clauses?|s)\s?(\d{1,2}(?:\.\d{1,2})?)\b/g
+    /(\*\*[^*]+\*\*)|(https?:\/\/[^\s]*[^\s.,;)])|([\w.+-]+@[\w-]+\.[a-z]{2,})|\b(clauses?|sections?|s)\s?(\d{1,2}(?:\.\d{1,2})?)\b/g
 
 function renderInline(text: string, targets: Set<string>): ReactNode[] {
     const out: ReactNode[] = []
     let last = 0
 
     for (const match of text.matchAll(INLINE)) {
-        const [full, term, email, , ref] = match
+        const [full, term, url, email, , ref] = match
         const index = match.index ?? 0
         if (index > last) out.push(text.slice(last, index))
 
@@ -56,6 +73,12 @@ function renderInline(text: string, targets: Set<string>): ReactNode[] {
                 <strong key={index} className="font-medium text-foreground">
                     {term.slice(2, -2)}
                 </strong>,
+            )
+        } else if (url) {
+            out.push(
+                <a key={index} href={url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {url}
+                </a>,
             )
         } else if (email) {
             out.push(
@@ -80,6 +103,19 @@ function renderInline(text: string, targets: Set<string>): ReactNode[] {
     return out
 }
 
+function BulletList({ items, targets }: { items: string[]; targets: Set<string> }) {
+    return (
+        <ul className="space-y-2.5">
+            {items.map((item, i) => (
+                <li key={i} className="flex gap-3">
+                    <span className="mt-[0.55em] size-1.5 shrink-0 rounded-xs bg-brand-600" aria-hidden />
+                    <span>{renderInline(item, targets)}</span>
+                </li>
+            ))}
+        </ul>
+    )
+}
+
 function Notice({ children }: { children: ReactNode }) {
     return (
         <div className="rounded-lg border border-brand-200 border-l-2 border-l-brand-600 bg-brand-50 px-5 py-4 text-sm leading-relaxed text-brand-800">
@@ -97,6 +133,7 @@ export function LegalDocument({
     preamble = [],
     sections,
     closing,
+    footnote,
 }: Props) {
     const targets = new Set<string>()
     for (const section of sections) {
@@ -172,17 +209,7 @@ export function LegalDocument({
                                     block.type === "paragraph" ? (
                                         <p key={i}>{renderInline(block.text, targets)}</p>
                                     ) : (
-                                        <ul key={i} className="space-y-2.5">
-                                            {block.items.map((item, j) => (
-                                                <li key={j} className="flex gap-3">
-                                                    <span
-                                                        className="mt-[0.55em] size-1.5 shrink-0 rounded-xs bg-brand-600"
-                                                        aria-hidden
-                                                    />
-                                                    <span>{renderInline(item, targets)}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
+                                        <BulletList key={i} items={block.items} targets={targets} />
                                     ),
                                 )}
 
@@ -195,14 +222,39 @@ export function LegalDocument({
                                         <span className="tabular-nums font-medium text-brand-600">
                                             {clause.number}
                                         </span>
-                                        <p>
-                                            {clause.heading && (
-                                                <strong className="font-medium text-foreground">
-                                                    {clause.heading}{" "}
-                                                </strong>
+                                        <div className="space-y-3">
+                                            <p>
+                                                {clause.heading && (
+                                                    <strong className="font-medium text-foreground">
+                                                        {clause.heading}{" "}
+                                                    </strong>
+                                                )}
+                                                {renderInline(clause.text, targets)}
+                                            </p>
+
+                                            {clause.subsections?.map((sub) => (
+                                                <div key={sub.label} className="space-y-2 pt-1">
+                                                    <p className="font-medium text-foreground">
+                                                        <span className="tabular-nums text-brand-600">{sub.label}</span>{" "}
+                                                        {sub.title}
+                                                    </p>
+                                                    {sub.text && <p>{renderInline(sub.text, targets)}</p>}
+                                                    {sub.list && <BulletList items={sub.list} targets={targets} />}
+                                                </div>
+                                            ))}
+
+                                            {clause.list && <BulletList items={clause.list} targets={targets} />}
+
+                                            {clause.lines && (
+                                                <p>
+                                                    {clause.lines.map((line, i) => (
+                                                        <span key={i} className="block">
+                                                            {renderInline(line, targets)}
+                                                        </span>
+                                                    ))}
+                                                </p>
                                             )}
-                                            {renderInline(clause.text, targets)}
-                                        </p>
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -213,6 +265,12 @@ export function LegalDocument({
                         <div className="mt-12 border-t border-border pt-10">
                             <Notice>{closing}</Notice>
                         </div>
+                    )}
+
+                    {footnote && (
+                        <p className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">
+                            {footnote}
+                        </p>
                     )}
                 </article>
             </div>
