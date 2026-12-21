@@ -52,12 +52,13 @@ const linkClass =
 
 const sectionId = (n: string) => `section-${n}`
 const clauseId = (n: string) => `clause-${n.replace(".", "-")}`
-const anchorFor = (ref: string) => (ref.includes(".") ? clauseId(ref) : sectionId(ref))
+// Whole numbers are sections ("clause 2"); anything else is a clause ("3.6", "EA7")
+const anchorFor = (ref: string) => (/^\d+$/.test(ref) ? sectionId(ref) : clauseId(ref))
 
 // Defined terms (**Term**), URLs, email addresses, and references
-// ("clause 3.6", "section 14", "s13.4")
+// ("clause 3.6", "clause EA7", "section 14", "s13.4")
 const INLINE =
-    /(\*\*[^*]+\*\*)|(https?:\/\/[^\s]*[^\s.,;)])|([\w.+-]+@[\w-]+\.[a-z]{2,})|\b(clauses?|sections?|s)\s?(\d{1,2}(?:\.\d{1,2})?)\b/g
+    /(\*\*[^*]+\*\*)|(https?:\/\/[^\s]*[^\s.,;)])|([\w.+-]+@[\w-]+\.[a-z]{2,})|\b(clauses?|sections?|s)\s?(\d{1,2}(?:\.\d{1,2})?|EA\d{1,2})\b/g
 
 function renderInline(text: string, targets: Set<string>): ReactNode[] {
     const out: ReactNode[] = []
