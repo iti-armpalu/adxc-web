@@ -1,6 +1,6 @@
 import type { LegalSection } from "@/components/sections/legal/legal-document"
 
-// Text is verbatim from the EULA dated 10 December 2026.
+// Text is verbatim from the EULA dated 21 December 2026 (includes Schedule 1, Early Access Terms).
 // **double asterisks** mark defined terms (rendered bold); clause references
 // and email addresses are linked automatically by <LegalDocument>.
 
@@ -9,8 +9,9 @@ export const termsLastUpdated = "December 2026"
 export const termsNotice = `BY USING OR ACCESSING THE PLATFORM, BY CLICKING "I AGREE", OR BY CREATING AN ACCOUNT OR PURCHASING TOKENS, THE ENTITY OR INDIVIDUAL ENTERING INTO THIS AGREEMENT AGREES TO BE BOUND BY THE FOLLOWING TERMS. IF YOU DO NOT AGREE WITH ANY OF THESE TERMS, DO NOT ACCESS OR USE THE PLATFORM.`
 
 export const termsPreamble = [
-    `This Agreement (the **Agreement**) is between the entity or individual entering into this Agreement (**Customer**) and ADXC, Inc., a Delaware corporation with offices at 111b South Governors Avenue, Dover, DE 19904, United States (**ADXC**). This Agreement was last updated on 10th December 2026.`,
+    `This Agreement (the **Agreement**) is between the entity or individual entering into this Agreement (**Customer**) and ADXC, Inc., a Delaware corporation with offices at 111b South Governors Avenue, Dover, DE 19904, United States (**ADXC**). This Agreement was last updated on 21st December 2026.`,
     `The Platform is for business use only. By accepting this Agreement, Customer confirms it is using the ADXC platform (the **Platform**) in the course of its trade, business, craft or profession and not as a consumer. Any pricing, plan and purchase confirmation displayed at the point of purchase or sent to Customer by email form part of this Agreement. Capitalised terms used but not defined have the meanings given where they first appear.`,
+    `If ADXC has accepted Customer into its early access programme, the Early Access Terms in Schedule 1 also apply and take priority over the rest of this Agreement where they conflict.`,
 ]
 
 export const termsClosing = `BY USING THE PLATFORM, CUSTOMER CONFIRMS IT HAS READ AND ACCEPTED THIS AGREEMENT.`
@@ -34,6 +35,11 @@ export const termsSections: LegalSection[] = [
                 number: "1.3",
                 heading: "Account.",
                 text: `Customer must register an account, provide accurate, complete and up-to-date registration information, and keep its login credentials secure. Customer is responsible for all activity under its account and must promptly notify ADXC at the email address set out under s13.4 of this Agreement of any suspected unauthorised access. ADXC may verify Customer's identity, business status or beneficial ownership where required by law or by a Data Provider.`,
+            },
+            {
+                number: "1.4",
+                heading: "Partner platforms and AI tools.",
+                text: `Customer may access the Platform through third-party platforms and AI tools, such as Miro or an AI assistant connected to the Platform using ADXC's connector (each a **Partner Platform**). (a) Customer's use of a Partner Platform is governed by the terms between Customer and its provider, and ADXC is not responsible for any Partner Platform, its availability, or how it handles Queries, Outputs or other content. (b) Outputs delivered into a Partner Platform (for example, onto a Miro board) remain subject to clause 3, and Customer is responsible for who it gives access to them. (c) Clause 4.3 applies only to providers engaged by ADXC. Customer must take reasonable steps, such as switching off model-training settings where offered, to ensure that no Partner Platform or AI tool it connects to the Platform uses Queries or Outputs to train artificial intelligence models.`,
             },
         ],
     },
@@ -97,7 +103,12 @@ export const termsSections: LegalSection[] = [
             {
                 number: "3.6",
                 heading: "Sharing Outputs.",
-                text: `Customer may share Outputs, in whole or in part, with third parties in the ordinary course of its business, for example with its clients, customers, retail or channel partners, suppliers, professional advisers or investors, including in presentations, reports and pitches, provided that Customer: (a) complies with clauses 3.3 to 3.5; (b) does not sell, license or distribute any Output, or any part of one, as a standalone dataset or data product; (c) does not publish any Output to the general public (including in press releases, advertising or public marketing materials) without ADXC's prior written consent; and (d) does not share any Output for the purpose of a third party doing anything Customer is prohibited from doing under clause 2 or this clause 3.`,
+                text: `Customer may share Outputs, in whole or in part, with third parties in the ordinary course of its business, for example with its clients, customers, retail or channel partners, suppliers, professional advisers or investors, including in presentations, reports and pitches, provided that Customer: (a) complies with clauses 3.3 to 3.5; (b) does not sell, license or distribute any Output, or any part of one, as a standalone dataset or data product; (c) does not publish any Output to the general public (including in press releases, advertising or public marketing materials) without ADXC's prior written consent; and (d) does not share any Output for the purpose of a third party doing anything Customer is prohibited from doing under clause 2 or this clause 3. For the purposes of paragraph (c), making an Output available to anyone with a link, or in a public gallery or template library (for example, a Miro board set to public access or published to Miroverse), counts as publishing it to the general public. Sharing a board or file with named individuals at the organisations described above does not.`,
+            },
+            {
+                number: "3.7",
+                heading: "Feedback.",
+                text: `ADXC may use any suggestions, comments or other feedback Customer gives about the Platform for any purpose, without restriction or payment.`,
             },
         ],
     },
@@ -107,7 +118,7 @@ export const termsSections: LegalSection[] = [
         clauses: [
             {
                 number: "4.1",
-                text: `Outputs are generated using artificial intelligence and data drawn from third-party Data Providers. Outputs may contain inaccuracies, omissions, biases or errors. Customer must independently verify Outputs before relying on them.`,
+                text: `Outputs are generated using artificial intelligence and data drawn from third-party Data Providers. **Outputs may contain inaccuracies, omissions, biases or errors. Customer must independently verify Outputs before relying on them.**`,
             },
             {
                 number: "4.2",
@@ -117,6 +128,10 @@ export const termsSections: LegalSection[] = [
                 number: "4.3",
                 text: `ADXC does not use Customer's Queries or Outputs to train any artificial intelligence model. The large language model providers used by the Platform are engaged on enterprise terms that prohibit those providers from using Customer's Queries or Outputs to train their models.`,
             },
+            {
+                number: "4.4",
+                text: `ADXC's personnel and contractors may access and review Queries, Outputs and related usage information to provide, support, secure and improve the Platform, including to investigate failed or poor-quality answers and to understand what customers ask so that ADXC can improve its data coverage and features. This does not permit ADXC to use Queries or Outputs to train any artificial intelligence model (clause 4.3) or to disclose them except as permitted by clause 6. ADXC may create and use aggregated information about use of the Platform that does not identify Customer or any individual.`,
+            },
         ],
     },
     {
@@ -125,7 +140,7 @@ export const termsSections: LegalSection[] = [
         clauses: [
             {
                 number: "5.1",
-                text: `Use of the Platform is paid for using prepaid credits (**Tokens**), purchased in bundles either as a one-off purchase or on an auto-renewing basis. Each Query consumes a number of Tokens based on its complexity and the Data Providers used. Before any chargeable Query is run, Customer will see an estimated cost and an option to approve, modify or cancel.`,
+                text: `Use of the Platform is paid for using prepaid credits (**Tokens**), purchased in bundles either as a one-off purchase or on an auto-renewing basis. Each Query consumes a number of Tokens based on its complexity and the Data Providers used. Before any chargeable Query is run, Customer will see its cost in Tokens and an option to approve, modify or cancel.`,
             },
             {
                 number: "5.2",
@@ -175,7 +190,7 @@ export const termsSections: LegalSection[] = [
         clauses: [
             {
                 number: "7.1",
-                text: `Each party acts as an independent controller of the Personal Data it processes for its own purposes in connection with the Platform, where Personal Data, controller and processor have the meanings given in the UK GDPR. Each party will comply with applicable data protection laws in respect of its own processing.`,
+                text: `Each party acts as an **independent controller** of the Personal Data it processes for its own purposes in connection with the Platform, where **Personal Data**, **controller** and **processor** have the meanings given in the UK GDPR. Each party will comply with applicable data protection laws in respect of its own processing.`,
             },
             {
                 number: "7.2",
@@ -290,6 +305,57 @@ export const termsSections: LegalSection[] = [
                 number: "13.6",
                 heading: "Severability, no waiver, force majeure, no agency.",
                 text: `If any part of this Agreement is held to be invalid or unenforceable, the rest remains in effect. A failure or delay in enforcing a right is not a waiver. Neither party is liable for delay or failure caused by events beyond its reasonable control (this does not apply to payment obligations). Nothing in this Agreement creates a partnership, joint venture, employment or agency relationship.`,
+            },
+        ],
+    },
+{
+        number: "S1",
+        title: "Schedule 1: Early access terms",
+        clauses: [
+            {
+                number: "EA1",
+                heading: "When these terms apply.",
+                text: `These Early Access Terms apply if ADXC has accepted Customer into its early access programme (the **Early Access Programme**, which ADXC may also refer to as a beta or free trial), for the Early Access Period. The Early Access Period starts when ADXC accepts Customer and ends when ADXC makes the Platform generally available or ends the Early Access Programme, whichever is earlier. When the Early Access Period ends, these Early Access Terms stop applying and the rest of this Agreement continues.`,
+            },
+            {
+                number: "EA2",
+                heading: "Eligibility.",
+                text: `The Early Access Programme is by application only, and ADXC may accept or decline any application at its discretion. Each organisation may have only one early access account, used by one named individual who signs up with their own work email address and does not share their login. **Organisation** means a single legal entity, but ADXC may treat companies in the same corporate group as one organisation. During the Early Access Period, only that named individual may access the Platform on Customer's behalf, despite the second sentence of clause 1.2.`,
+            },
+            {
+                number: "EA3",
+                heading: "Early Access Tokens.",
+                text: `ADXC will credit Customer's account with 5,000 Tokens (US$500 at the standard rate of 10 Tokens to US$1) at no charge (**Early Access Tokens**). Early Access Tokens: (a) expire 60 days after they are credited or at the end of the Early Access Period, whichever is earlier, unless ADXC agrees to extend them; (b) are used before any Tokens Customer buys; (c) have no cash value and cannot be refunded, transferred, exchanged or moved to another account; and (d) are not purchased Tokens for the purposes of clauses 5.2, 8.1 or 11.3.`,
+            },
+            {
+                number: "EA4",
+                heading: "Buying more Tokens.",
+                text: `Tokens cannot be bought through the Platform during the Early Access Period. Customer may ask to buy more Tokens by emailing support@adxc.ai. ADXC may agree at its discretion, and any Tokens bought are subject to clause 5 in the normal way.`,
+            },
+            {
+                number: "EA5",
+                heading: "Nature of early access.",
+                text: `The Platform is still being developed. During the Early Access Period, ADXC may change, add or remove features, Data Providers, Token costs and usage limits at any time, and the Platform may be unavailable or contain errors. ADXC gives no service level or support commitment. ADXC may change these Early Access Terms by email notice, effective from the date stated in the notice, and clause 13.3 does not apply to those changes.`,
+            },
+            {
+                number: "EA6",
+                heading: "Warranty.",
+                text: `Queries run using Early Access Tokens are provided "as is", and clause 8.1 does not apply to them. Clause 8.1 continues to apply to Tokens Customer buys.`,
+            },
+            {
+                number: "EA7",
+                heading: "Misuse.",
+                text: `If ADXC reasonably believes clause EA2 has been broken (for example, one person creating several accounts, several people at the same organisation each creating an account, or false sign-up details), ADXC may immediately and without notice: (a) suspend or close any or all of the accounts concerned; and (b) cancel any unused Early Access Tokens on them. ADXC may treat accounts as linked where it reasonably believes they belong to the same person or organisation. This is in addition to ADXC's rights under clause 11.2.`,
+            },
+            {
+                number: "EA8",
+                heading: "Ending the Early Access Programme.",
+                text: `ADXC may end the Early Access Programme, or Customer's participation in it, at any time by email notice. This does not terminate this Agreement, and no refund or compensation is due for Early Access Tokens. Unless ADXC has acted under clause EA7, Customer's account and Outputs remain available, and Customer must buy Tokens under clause 5 to keep running Queries.`,
+            },
+            {
+                number: "EA9",
+                heading: "Confidentiality.",
+                text: `Non-public information about the Early Access Programme, including features, performance, Token costs and plans, is ADXC's confidential information under clause 6. Customer may say it is taking part in the Early Access Programme, but must not publish screenshots, reviews or demonstrations of the Platform without ADXC's prior written consent. This does not limit Customer's right to share Outputs under clause 3.6.`,
             },
         ],
     },
