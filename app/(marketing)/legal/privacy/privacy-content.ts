@@ -1,12 +1,12 @@
 import type { LegalSection } from "@/components/sections/legal/legal-document"
 
-// Generated from ADXC Privacy Notice v1.1 (effective 11 December 2026). Text is verbatim.
+// Generated from ADXC Privacy Notice v1.1 (effective 21 December 2026). Text is verbatim.
 // **double asterisks** mark defined terms and lead-ins (rendered bold); clause/section
 // references, emails and URLs are linked automatically by <LegalDocument>.
 
 export const privacyLastUpdated = "December 2026"
 
-export const privacyFootnote = "Version 1.1  |  effective 11 December 2026  |  last updated 11 December 2026"
+export const privacyFootnote = "Version 1.1  |  effective 21 December 2026  |  last updated 21 December 2026"
 
 export const privacySections: LegalSection[] = [
     {
@@ -85,6 +85,7 @@ export const privacySections: LegalSection[] = [
                             "name;",
                             "business email address;",
                             "organisation name and your role;",
+                            "company size and what you want to use ADXC for, if you apply for early access;",
                             "country; and",
                             "your sign-in details, which our sign-in provider handles for us (we do not store passwords), and any API keys your organisation creates to connect its software to ADXC, which we store only in hashed form."
                         ]
@@ -189,37 +190,37 @@ export const privacySections: LegalSection[] = [
                     {
                         "label": "(a)",
                         "title": "To provide the platform and perform our contract with you",
-                        "text": "To set up and administer your account, process your queries (including routing them to the data providers best able to answer them), deliver outputs, manage tokens and billing, and provide support. If you sign up before access is available to you, we also use your sign-up details to hold your request and contact you when access opens. Lawful basis: performance of a contract (UK GDPR Article 6(1)(b))."
+                        "text": "To set up and administer your account, process your queries (including routing them to the data providers best able to answer them), deliver outputs, manage tokens and billing, and provide support. If you sign up before access is available to you, we also use your sign-up details to hold your request and contact you when access opens. **Lawful basis:** performance of a contract (UK GDPR Article 6(1)(b))."
                     },
                     {
                         "label": "(b)",
                         "title": "To operate, secure and improve the platform",
-                        "text": "To monitor performance, detect and prevent fraud, abuse and security incidents, debug issues, develop new features and improve existing ones (including reviewing individual queries and outputs, for example to investigate why a query failed or returned a weak answer, and reviewing aggregated usage signals such as feedback ratings to refine the platform's prompts, retrieval and orchestration logic), and protect ADXC and our users. Lawful basis: our legitimate interests in running a secure, reliable and competitive platform (Article 6(1)(f))."
+                        "text": "To monitor performance, detect and prevent fraud, abuse and security incidents, check eligibility for programmes and offers (such as one early access account per organisation, including by comparing sign-up details across accounts), debug issues, develop new features and improve existing ones (including reviewing individual queries and outputs, for example to investigate why a query failed or returned a weak answer, or to understand what customers ask so that we can improve our data coverage and build new features, and reviewing aggregated usage signals such as feedback ratings to refine the platform's prompts, retrieval and orchestration logic), and protect ADXC and our users. **Lawful basis:** our legitimate interests in running a secure, reliable and competitive platform (Article 6(1)(f))."
                     },
                     {
                         "label": "(c)",
                         "title": "To comply with legal and regulatory obligations",
-                        "text": "To meet our obligations under tax, accounting, anti-money laundering, sanctions and other laws, and to respond to lawful requests from courts, regulators and law enforcement. Lawful basis: compliance with a legal obligation (Article 6(1)(c))."
+                        "text": "To meet our obligations under tax, accounting, anti-money laundering, sanctions and other laws, and to respond to lawful requests from courts, regulators and law enforcement. **Lawful basis:** compliance with a legal obligation (Article 6(1)(c))."
                     },
                     {
                         "label": "(d)",
                         "title": "To communicate with you",
-                        "text": "To respond to your queries, send you operational messages about your account or the platform (for example, service updates, security notices, changes to our terms and reminders when your organisation is low on credit), and gather feedback. Lawful basis: performance of a contract or our legitimate interests in keeping you informed about the service you use (Article 6(1)(b) or (f))."
+                        "text": "To respond to your queries, send you operational messages about your account or the platform (for example, service updates, security notices, changes to our terms and reminders when your organisation is low on credit), and gather feedback. **Lawful basis:** performance of a contract or our legitimate interests in keeping you informed about the service you use (Article 6(1)(b) or (f))."
                     },
                     {
                         "label": "(e)",
                         "title": "To send you marketing communications",
-                        "text": "To send you newsletters, product updates, event invitations and other marketing materials. Lawful basis: your consent (Article 6(1)(a)), which you can withdraw at any time, or our legitimate interests in marketing similar services to existing business contacts (Article 6(1)(f)) where permitted by law."
+                        "text": "To send you newsletters, product updates, event invitations and other marketing materials. **Lawful basis:** your consent (Article 6(1)(a)), which you can withdraw at any time, or our legitimate interests in marketing similar services to existing business contacts (Article 6(1)(f)) where permitted by law."
                     },
                     {
                         "label": "(f)",
                         "title": "To enforce our rights and protect our business",
-                        "text": "To enforce our terms, defend legal claims, manage business risks, and (in the event of a corporate transaction) make our business available for sale, restructuring or investment. Lawful basis: our legitimate interests in protecting and operating our business (Article 6(1)(f))."
+                        "text": "To enforce our terms, defend legal claims, manage business risks, and (in the event of a corporate transaction) make our business available for sale, restructuring or investment. **Lawful basis:** our legitimate interests in protecting and operating our business (Article 6(1)(f))."
                     },
                     {
                         "label": "(g)",
                         "title": "To pay our data providers and partners",
-                        "text": "To report usage to our data providers and partner platforms so that we can calculate and pay the fees and revenue shares we owe them, and to meet their audit rights. Lawful basis: our legitimate interests in running our business and meeting our commitments to the companies whose data and platforms we use (Article 6(1)(f))."
+                        "text": "To report usage to our data providers and partner platforms so that we can calculate and pay the fees and revenue shares we owe them, and to meet their audit rights. **Lawful basis:** our legitimate interests in running our business and meeting our commitments to the companies whose data and platforms we use (Article 6(1)(f))."
                     }
                 ]
             },
@@ -286,7 +287,12 @@ export const privacySections: LegalSection[] = [
                         "label": "(j)",
                         "title": "Partner platforms",
                         "text": "The AI tools, collaboration platforms and other partners through which you access ADXC. They receive the outputs of queries you run through them, and we share usage information with them, such as the volume and value of queries run through their platform, so that we can calculate the fees or commission we owe them. Their own privacy notices apply to how they use your information."
-                    }
+                    },
+                        {
+                            "label": "(k)",
+                            "title": "Contractors who help us build and run the platform",
+                            "text": "Including engineering and product contractors who help us build, operate and improve the platform. They may see your queries and outputs while doing this work, only for that purpose, and under confidentiality obligations."
+                        }
                 ]
             },
             {
