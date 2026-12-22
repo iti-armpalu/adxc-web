@@ -333,3 +333,49 @@ export interface AboutPageContent {
     team: TeamMemberContent[]
     seo?: SeoContent
 }
+
+// --- Guides ---
+// Block fields are optional where a draft can be missing them mid-edit.
+
+export type GuideTableBlock = {
+    _type: "table"
+    _key: string
+    headers?: string[]
+    rows?: { _key: string; cells?: string[] }[]
+}
+
+export type GuideYouTubeBlock = {
+    _type: "youtube"
+    _key: string
+    url?: string
+    caption?: string
+}
+
+export type GuideCalloutBlock = {
+    _type: "callout"
+    _key: string
+    title?: string
+    body?: PortableTextBlock[]
+}
+
+export type GuidePromptListBlock = {
+    _type: "promptList"
+    _key: string
+    heading?: string
+    prompts?: string[]
+}
+
+export type GuideBlock =
+    | PortableTextBlock
+    | GuideTableBlock
+    | GuideYouTubeBlock
+    | GuideCalloutBlock
+    | GuidePromptListBlock
+
+export type GuideContent = {
+    title: string
+    slug: string
+    intro?: string
+    hideFromSearch?: boolean
+    body?: GuideBlock[]
+}

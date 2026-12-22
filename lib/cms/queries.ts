@@ -1,5 +1,5 @@
 import { sanityFetch } from "./client"
-import type { AboutPageContent, AudiencePageContent, AgenciesPageContent, AIPlatformsPageContent, BlogPost, CardsOfferPageContent, BrandsPageContent, DataProvidersPageContent, BlogPostPreview, DataSourcesPageContent, HomeContent, PlatformPageContent, SiteSeoContent, SiteSettingsContent } from "./types"
+import type { AboutPageContent, AudiencePageContent, AgenciesPageContent, AIPlatformsPageContent, BlogPost, CardsOfferPageContent, BrandsPageContent, DataProvidersPageContent, BlogPostPreview, DataSourcesPageContent, GuideContent, HomeContent, PlatformPageContent, SiteSeoContent, SiteSettingsContent } from "./types"
 
 const SEO_PROJECTION = `
       seo {
@@ -412,5 +412,19 @@ export async function getCardsOfferPage(): Promise<CardsOfferPageContent | null>
       ctaHeadline,
       ${SEO_PROJECTION}
     }`
+  )
+}
+
+// Single guide by slug, e.g. "miro-user-guide".
+export async function getGuide(slug: string): Promise<GuideContent | null> {
+  return sanityFetch(
+    `*[_type == "guide" && slug.current == $slug][0] {
+      title,
+      "slug": slug.current,
+      intro,
+      hideFromSearch,
+      body
+    }`,
+    { slug }
   )
 }
