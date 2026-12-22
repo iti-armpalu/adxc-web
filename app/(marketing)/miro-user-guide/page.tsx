@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { GuideBody } from "@/components/sections/guide/guide-body";
-import { getGuideHeadings } from "@/lib/cms/guide-headings";
+import { GuideContents } from "@/components/sections/guide/guide-contents";
+import { getGuideSections, GuideSections } from "@/components/sections/guide/guide-sections";
 import { getGuide, getSiteSeo } from "@/lib/cms/queries";
 import { buildMetadata } from "@/lib/seo/build-metadata";
 
@@ -8,12 +8,18 @@ const SLUG = "miro-user-guide";
 
 // Not linked from nav, footer or sitemap. Indexed only if "Hide from Search
 // Engines" is explicitly turned off in Studio.
+// The first paragraph goes under the title, the rest above the first section.
+function splitIntro(intro?: string) {
+    const [lead = "", ...rest] = (intro ?? "").trim().split(/\n\s*\n/);
+    return { lead, rest };
+}
+
 export async function generateMetadata(): Promise<Metadata> {
     const [guide, siteSeo] = await Promise.all([getGuide(SLUG), getSiteSeo()]);
     return {
         ...(guide &&
             buildMetadata({
-                seo: { metaTitle: guide.title, metaDescription: guide.intro ?? "" },
+                seo: { metaTitle: guide.title, metaDescription: splitIntro(guide.intro).lead },
                 siteSeo,
                 path: `/${SLUG}`,
             })),
@@ -43,8 +49,9 @@ export default async function MiroUserGuidePage() {
         );
     }
 
-    const body = guide.body ?? [];
-    const headings = getGuideHeadings(body);
+    const { lead, rest } = splitIntro(guide.intro);
+    const sections = getGuideSections(guide);
+    const headings = sections.flatMap(({ id, heading }) => (heading ? [{ id, text: heading }] : []));
 
     return (
         <>
@@ -68,9 +75,9 @@ export default async function MiroUserGuidePage() {
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-20">
                     <h1 className="max-w-3xl text-balance max-md:text-3xl max-md:leading-[1.1]">{guide.title}</h1>
-                    {guide.intro && (
+                    {lead && (
                         <p className="mt-3 max-w-2xl whitespace-pre-line text-base text-foreground-alt md:mt-6 md:text-lg">
-                            {guide.intro}
+                            {lead}
                         </p>
                     )}
                 </div>
@@ -78,27 +85,11 @@ export default async function MiroUserGuidePage() {
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
                 <nav aria-label="Contents" className="hidden lg:block">
-                    {headings.length > 0 && (
-                        <div className="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto">
-                            <p className="text-caption uppercase text-muted-foreground mb-4">Contents</p>
-                            <ol className="border-l border-border">
-                                {headings.map((heading) => (
-                                    <li key={heading.id}>
-                                        <a
-                                            href={`#${heading.id}`}
-                                            className="block border-l-2 border-transparent py-1.5 pl-4 text-sm text-muted-foreground transition-colors hover:border-brand-600 hover:text-foreground"
-                                        >
-                                            {heading.text}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    )}
+                    {headings.length > 0 && <GuideContents headings={headings} />}
                 </nav>
 
                 <article className="max-w-3xl leading-relaxed text-foreground-alt">
-                    <GuideBody body={body} headingIds={new Map(headings.map((h) => [h.key, h.id]))} />
+                    <GuideSections sections={sections} introParagraphs={rest} whereItWorks={guide.whereItWorks} />
                 </article>
             </div>
         </>

@@ -335,47 +335,52 @@ export interface AboutPageContent {
 }
 
 // --- Guides ---
-// Block fields are optional where a draft can be missing them mid-edit.
-
-export type GuideTableBlock = {
-    _type: "table"
-    _key: string
-    headers?: string[]
-    rows?: { _key: string; cells?: string[] }[]
-}
-
-export type GuideYouTubeBlock = {
-    _type: "youtube"
-    _key: string
-    url?: string
-    caption?: string
-}
-
-export type GuideCalloutBlock = {
-    _type: "callout"
-    _key: string
-    title?: string
-    body?: PortableTextBlock[]
-}
-
-export type GuidePromptListBlock = {
-    _type: "promptList"
-    _key: string
-    heading?: string
-    prompts?: string[]
-}
-
-export type GuideBlock =
-    | PortableTextBlock
-    | GuideTableBlock
-    | GuideYouTubeBlock
-    | GuideCalloutBlock
-    | GuidePromptListBlock
+// Everything but the title is optional: empty fields are hidden on the page.
 
 export type GuideContent = {
     title: string
-    slug: string
     intro?: string
+    whereItWorks?: string
+
+    creditsHeading?: string
+    creditAmount?: string
+    creditTokens?: string
+    pricingNote?: string
+    creditExpiry?: string
+    feedbackBonus?: string
+    bookingUrl?: string
+    contactEmail?: string
+    balanceNote?: string
+
+    demoHeading?: string
+    demoIntro?: string
+    videoUrl?: string
+    videoCaption?: string
+
+    dataHeading?: string
+    dataIntro?: string
+    providers?: { _key: string; name?: string; measures?: string; markets?: string }[]
+    dataClosing?: string
+
+    useCasesHeading?: string
+    useCases?: { _key: string; task?: string; useItFor?: string; mainSource?: string }[]
+
+    promptsHeading?: string
+    promptsIntro?: string
+    promptGroups?: { _key: string; heading?: string; prompts?: string[] }[]
+
+    usingHeading?: string
+    steps?: string[]
+    visualHeading?: string
+    visualIntro?: string
+    visualRequests?: string[]
+    pressureTest?: string
+    sharingHeading?: string
+    sharingNote?: string
+
+    tipsHeading?: string
+    tips?: { _key: string; lead?: string; text?: string }[]
+    contactLine?: string
+
     hideFromSearch?: boolean
-    body?: GuideBlock[]
 }
